@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Demo - Login & Dashboard</title>
+<meta name="description" content="Demo GUI Login/Register + Dashboard, có thể host trực tiếp trên Chrome hoặc Internet.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABl0lEQVQ4jY2SMU7DQBBF36sFiOQABHAdypUwEW4AhxAhQKJFRZNRQYw0LSk5FBRIUp0n8fO0NBLzXyNwZlT9zZ2bHfBBmQWBwUKu2r9VtX3KZ1kSmU+lUphM3nUmp6kJUZxFn0+jjfKtmLkDMn/vAO4zuQ6dPp5t6v18oCSkqLQaTqdQWRZ8yTHsy2ey+Sy+Uy/NhMlnyZWkUqm6aM4eDN7hKzjU5Sy7L47U6nY5/cN20Gi4uHk5MTtLq9i8fj7bzbb+v5/P5uUzpdprJbDabjcbjYbDbNfr/f5/Gk1Gh2Ww2GYdDqdVKpVqVSiWTycTg+HweLxeAwODrD4XC7Db7Xb7fX7/UajUajUYDAaDQaDQZDKZbDabDYYDGYNjY2NjI3NsbCwkJEQI4DkUrVQqFRgMBoNBqNRgMBgMBoMBgMu8HRNKpVL5fI5QKBQYDAaD4XP53He97P5/v9/X6/X6/EwmEwn0+i4XC4SCQSiUQqFQKCQhMPDw8jIyMWHx+fs7Cws/OTk5LCwsAAJr0Vw0Gk0GkVGo3G4/P6+8eOHp6en+Pn5AQaDRaDAbjdDsd+v+////fv3r3+/X4QAAAABJRU5ErkJggg==">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        width: 400px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .tabs {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        cursor: pointer;
+    }
+
+    .tab {
+        padding: 10px 20px;
+        border-bottom: 2px solid transparent;
+        transition: 0.3s;
+    }
+
+    .tab.active {
+        border-bottom: 2px solid #3498db;
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    .tab-content {
+        display: none;
+        flex-direction: column;
+    }
+
+    .tab-content.active {
+        display: flex;
+    }
+
+    input {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #2980b9;
+    }
+
+    .message {
+        text-align: center;
+        margin-top: 10px;
+        color: green;
+    }
+
+    .error {
+        color: red;
+    }
+
+    /* Dashboard content */
+    .dashboard {
+        display: none;
+        flex-direction: column;
+    }
+
+    .dashboard.active {
+        display: flex;
+    }
+
+    .dashboard-tabs {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        cursor: pointer;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .dashboard-tab {
+        padding: 8px 15px;
+        transition: 0.3s;
+    }
+
+    .dashboard-tab.active {
+        font-weight: bold;
+        color: #3498db;
+        border-bottom: 2px solid #3498db;
+    }
+
+    .dashboard-content {
+        display: none;
+    }
+
+    .dashboard-content.active {
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="login-container">
+    <h2>Welcome</h2>
+    <div class="tabs">
+        <div class="tab active" data-tab="login">Đăng nhập</div>
+        <div class="tab" data-tab="register">Tạo tài khoản</div>
+    </div>
+
+    <div id="login" class="tab-content active">
+        <input type="text" id="login-username" placeholder="Tên đăng nhập">
+        <input type="password" id="login-password" placeholder="Mật khẩu">
+        <button id="login-btn">Đăng nhập</button>
+        <div id="login-msg" class="message"></div>
+    </div>
+
+    <div id="register" class="tab-content">
+        <input type="text" id="reg-username" placeholder="Tên đăng nhập">
+        <input type="password" id="reg-password" placeholder="Mật khẩu">
+        <button id="reg-btn">Tạo tài khoản</button>
+        <div id="reg-msg" class="message"></div>
+    </div>
+</div>
+
+<div class="container dashboard" id="dashboard-container">
+    <h2>Dashboard</h2>
+    <div class="dashboard-tabs">
+        <div class="dashboard-tab active" data-tab="dashboard-home">Dashboard</div>
+        <div class="dashboard-tab" data-tab="dashboard-profile">Profile</div>
+        <div class="dashboard-tab" data-tab="dashboard-settings">Settings</div>
+    </div>
+
+    <div id="dashboard-home" class="dashboard-content active">
+        <p>Chào mừng bạn đến Dashboard!</p>
+    </div>
+    <div id="dashboard-profile" class="dashboard-content">
+        <p>Đây là trang Profile của bạn.</p>
+    </div>
+    <div id="dashboard-settings" class="dashboard-content">
+        <p>Thiết lập Settings tại đây.</p>
+    </div>
+
+    <button id="logout-btn">Đăng xuất</button>
+</div>
+
+<script>
+    // Tab login/register
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            contents.forEach(c => c.classList.remove('active'));
+            document.getElementById(tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Đăng ký
+    document.getElementById('reg-btn').addEventListener('click', () => {
+        const username = document.getElementById('reg-username').value.trim();
+        const password = document.getElementById('reg-password').value.trim();
+        const msg = document.getElementById('reg-msg');
+
+        if (!username || !password) {
+            msg.textContent = "Vui lòng điền đầy đủ thông tin!";
+            msg.classList.add('error');
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        if (users[username]) {
+            msg.textContent = "Tên đăng nhập đã tồn tại!";
+            msg.classList.add('error');
+        } else {
+            users[username] = password;
+            localStorage.setItem('users', JSON.stringify(users));
+            msg.textContent = "Tạo tài khoản thành công!";
+            msg.classList.remove('error');
+        }
+    });
+
+    // Đăng nhập
+    document.getElementById('login-btn').addEventListener('click', () => {
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value.trim();
+        const msg = document.getElementById('login-msg');
+
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        if (users[username] && users[username] === password) {
+            msg.textContent = `Đăng nhập thành công! Chào ${username}`;
+            msg.classList.remove('error');
+
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('dashboard-container').classList.add('active');
+        } else {
+            msg.textContent = "Tên đăng nhập hoặc mật khẩu không đúng!";
+            msg.classList.add('error');
+        }
+    });
+
+    // Dashboard tabs
+    const dashTabs = document.querySelectorAll('.dashboard-tab');
+    const dashContents = document.querySelectorAll('.dashboard-content');
+
+    dashTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            dashTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            dashContents.forEach(c => c.classList.remove('active'));
+            document.getElementById(tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Đăng xuất
+    document.getElementById('logout-btn').addEventListener('click', () => {
+        document.getElementById('dashboard-container').classList.remove('active');
+        document.getElementById('login-container').style.display = 'block';
+        document.getElementById('login-msg').textContent = '';
+    });
+</script>
+
+</body>
+</html>
